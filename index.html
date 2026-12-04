@@ -1,7 +1,7 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="./favicon.png"><title>配送ルート</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fffdf5;color:#1c1a08;font:16px/1.6 "Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif}main,.bar{max-width:760px;margin:auto}main{padding:20px 10px 110px}header{padding:4px 8px 16px}h1,h2,h3,p{margin:0}h1{font-size:25px}h2,h3{font-size:19px;font-weight:900}section,dialog{border:1px solid #e9dfb8;background:white;border-radius:18px;padding:16px;margin:0 0 12px}small,.muted{color:#6f6a55;font-size:13px}button,select,input,textarea,.button{font:inherit;color:inherit}button,.button,select,input,textarea{border:1px solid #e9dfb8;border-radius:10px;background:white;padding:9px 12px}button,.button,select{cursor:pointer;min-height:44px}button:disabled{opacity:.45;cursor:default}button.gold,.gold{background:#b58900;color:white;border:0;box-shadow:0 4px 0 #8a6a00;font-weight:750}.black{background:#211f16;color:white}.button,a{color:inherit;text-decoration:none}.button.black{color:white}.full,input[type=search],textarea{display:block;width:100%;margin:8px 0;text-align:center}input[type=search],textarea{text-align:left}textarea{min-height:74px;resize:vertical}.row,.split,.item,.actions{display:flex;align-items:center;gap:8px}.split{justify-content:space-between;flex-wrap:wrap}.actions{flex-wrap:wrap}.item{padding:12px 0;border-top:1px solid #eee8ce;overflow-wrap:anywhere}.item label,.grow{flex:1;min-width:0}.item label{cursor:pointer}.item input{width:21px;height:21px;accent-color:#8a6a00}.item small,small.block{display:block}.pill,.chip{display:inline-block;font-size:12px;padding:2px 9px;background:#fff9db;color:#715600;border-radius:30px;overflow-wrap:anywhere}.pin{border:0;background:transparent;filter:grayscale(1);opacity:.48}.pin.on{filter:none;opacity:1;background:#fff3b8}.tools{margin:10px 0}.tools button,.quiet{font-size:14px;color:#6f6a55}.barwrap{position:fixed;bottom:0;left:0;right:0;background:#fffdf5f5;border-top:1px solid #e9dfb8;padding:8px 10px calc(10px + env(safe-area-inset-bottom));z-index:3}.bar{display:flex;align-items:center;gap:10px;justify-content:space-between}.bar button{min-width:40%;border-radius:24px}.bar.tabs button{flex:1}.active{background:#b58900;color:white}.progress{padding:12px;background:#fffbe6;border-radius:12px;margin:12px 0}.progress progress{width:100%;height:8px;accent-color:#b58900}.next{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:bold}.line{margin:12px 0 12px 10px;border-left:2px solid #e9dfb8;padding-left:18px}.stop{position:relative;margin:10px 0}.stop:before{content:"";position:absolute;left:-25px;top:9px;background:#b58900;border:2px solid white;width:9px;height:9px;border-radius:50%}.stop time{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums}.done{color:#807e72;background:#f6f5ef}.chip{background:#f6f4ec;color:#6f6a55}.num{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:#fff3b8;font-weight:bold}.foot{margin-top:12px;padding-top:10px;border-top:1px solid #e9dfb8}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);border-radius:30px;background:#222;color:white;padding:8px 16px;max-width:95vw;width:max-content;z-index:10}.modal{position:fixed;inset:0;background:#fffdf5;z-index:5;display:flex;flex-direction:column;padding:12px max(12px,calc((100vw - 740px)/2)) max(12px,env(safe-area-inset-bottom))}.scroll{flex:1;overflow:auto;overscroll-behavior:contain;margin:12px 0}.drag{touch-action:none;cursor:grab}.sortrow{background:white;padding:9px 4px}.lift{position:fixed;z-index:8;pointer-events:none;border-radius:10px;box-shadow:0 4px 16px #0003}.map{height:210px;width:100%;overflow:hidden;position:relative;background:#eee;touch-action:pan-y}.map svg{width:100%;height:100%;display:block}.credit{position:absolute;right:0;bottom:0;background:white;font-size:10px}.spinner{display:inline-block;border:2px solid #fff8;border-top-color:white;border-radius:50%;width:15px;height:15px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:3px solid #8a6a00}
-.maptools{display:flex;gap:6px;align-items:center;margin-top:8px}.maptools button{min-width:44px}.maptools button:last-child{margin-left:auto}.mapwide{position:fixed;inset:0;z-index:20;margin:0;border-radius:0;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}.mapwide .map{flex:1;min-height:0}.mapcanvas{width:100%;height:100%;display:block;touch-action:none}</style><main id="app"></main><div id="bottom"></div><div id="overlay"></div><div id="feedback" role="status"></div><script>
+.maptools{display:flex;gap:6px;align-items:center;margin-top:8px}.maptools button{min-width:44px}.maptools button:last-child{margin-left:auto}.mapwide{position:fixed;inset:0;z-index:20;margin:0;border-radius:0;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}.mapwide .map{flex:1;min-height:0}.mapcanvas{width:100%;height:100%;display:block;touch-action:none}.mapstyle{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px}</style><main id="app"></main><div id="bottom"></div><div id="overlay"></div><div id="feedback" role="status"></div><script>
 'use strict';
 let master=[];
 const home={id:'hq',lat:35.158302,lng:136.916687,name:'春日鋼機株式会社 本社',address:'愛知県名古屋市中区千代田5丁目19番5号'};
@@ -136,10 +136,29 @@ const project=([lng,lat])=>[(lng+180)/360,(1-Math.asinh(Math.tan(lat*Math.PI/180
 for(let [x,y] of line){xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y)}
 let cx=(xmin+xmax)/2,cy=(ymin+ymax)/2,z=Math.min(16,Math.max(1,Math.floor(Math.log2(Math.min((w-48)/Math.max(1e-9,xmax-xmin),(h-52)/Math.max(1e-9,ymax-ymin))/256)))),seq=0;
 let canvas=document.createElement('canvas');canvas.width=w*2;canvas.height=h*2;canvas.className='mapcanvas';let ctx=canvas.getContext('2d');if(!ctx)return;
-async function draw(){let token=++seq,scale=256*2**z,x0=cx*scale-w/2,y0=cy*scale-h/2,images=[];for(let x=Math.floor(x0/256);x<=Math.floor((x0+w)/256);x++)for(let y=Math.floor(y0/256);y<=Math.floor((y0+h)/256);y++)images.push(tile(z,x,y).then(im=>[im,x*256-x0,y*256-y0]));
-try{let loaded=await Promise.all(images);if(!host.isConnected||token!==seq)return;ctx.setTransform(2,0,0,2,0,0);loaded.forEach(([im,x,y])=>ctx.drawImage(im,x,y));ctx.beginPath();line.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*scale-x0,y*scale-y0));ctx.strokeStyle='#8a6a00';ctx.lineWidth=3;ctx.stroke();
+const base=document.createElement('canvas');
+base.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+canvas.style.position='relative';
+const filters={standard:'none',light:'grayscale(.85) contrast(.70) brightness(1.18)',dark:'invert(.92) hue-rotate(180deg) saturate(.55) brightness(.85)'};
+let theme=read('delivery.mapTheme','standard');
+if(!Object.hasOwn(filters,theme))theme='standard';
+base.style.filter=filters[theme];
+async function draw(){
+ const token=++seq,scale=256*2**z,level=Math.round(z),side=256*2**(z-level),num=2**level;
+ cy=Math.max(0,Math.min(1,cy));
+ const x0=cx*scale-w/2,y0=cy*scale-h/2,images=[];
+ for(let x=Math.floor(x0/side);x<=Math.floor((x0+w)/side);x++)
+  for(let y=Math.max(0,Math.floor(y0/side));y<=Math.min(num-1,Math.floor((y0+h)/side));y++)
+   images.push(tile(level,(x%num+num)%num,y).then(im=>[im,x*side-x0,y*side-y0]));
+ try{const loaded=await Promise.all(images);
+ if(!host.isConnected||token!==seq)return;
+ if(base.width!==canvas.width||base.height!==canvas.height){base.width=canvas.width;base.height=canvas.height}
+ const bg=base.getContext('2d');bg.setTransform(2,0,0,2,0,0);bg.fillStyle='#ecebe6';bg.fillRect(0,0,w,h);
+ loaded.forEach(([im,x,y])=>bg.drawImage(im,x,y,side+.3,side+.3));
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h);ctx.beginPath();line.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*scale-x0,y*scale-y0));ctx.strokeStyle=theme==='dark'?'#ffd54a':'#8a6a00';ctx.lineWidth=3;ctx.stroke();
 [...ps.slice(1,-1),home].forEach((p,i)=>{let [x,y]=project([p.lng,p.lat]);x=x*scale-x0;y=y*scale-y0;ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fillStyle=p===home?'#211f16':i<count()?'#777':'#9a7300';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='white';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(p===home?'発':i<count()?'✓':i+1,x,y+4)});
-if(!host.contains(canvas)){host.innerHTML='<section><div class="map"></div><div class="maptools"><button aria-label="地図を縮小" data-map="minus">−</button><button aria-label="地図を拡大" data-map="plus">＋</button><button data-map="fit">全経路</button><button data-map="wide" aria-pressed="false">全画面</button></div><small>2本指で地図を移動・拡大できます</small></section>';let frame=host.querySelector('.map');frame.append(canvas);const observer=new ResizeObserver(()=>{if(!host.isConnected){observer.disconnect();return}if(frame.clientWidth!==w||frame.clientHeight!==h)resize()});observer.observe(frame);frame.insertAdjacentHTML('beforeend','<a class="credit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>')}}catch{if(token===seq&&!host.contains(canvas))host.innerHTML=''}}
+if(!host.contains(canvas)){host.innerHTML='<section><div class="map"></div><div class="maptools"><button aria-label="地図を縮小" data-map="minus">−</button><button aria-label="地図を拡大" data-map="plus">＋</button><button data-map="fit">全経路</button><button data-map="wide" aria-pressed="false">全画面</button></div><small>1本指で移動、2本指で拡大・縮小</small><label class="mapstyle">地図のデザイン <select aria-label="地図のデザイン"><option value="standard">標準</option><option value="light">淡色</option><option value="dark">ダーク</option></select></label></section>';let frame=host.querySelector('.map');frame.append(base,canvas);const select=host.querySelector('.mapstyle select');
+select.value=theme;select.onchange=()=>{theme=select.value;base.style.filter=filters[theme];write('delivery.mapTheme',theme);draw()};const observer=new ResizeObserver(()=>{if(!host.isConnected){observer.disconnect();return}if(frame.clientWidth!==w||frame.clientHeight!==h)resize()});observer.observe(frame);frame.insertAdjacentHTML('beforeend','<a class="credit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>')}}catch{if(token===seq&&!host.contains(canvas))host.innerHTML=''}}
 const initial={cx,cy,z};
 function resize(){
  const frame=canvas.parentElement;
@@ -160,22 +179,24 @@ host.addEventListener('click',e=>{
  draw();
 });
 let gesture=null;
-function touchPair(e){
- const [a,b]=e.touches,r=canvas.getBoundingClientRect();
+function touchPosition(touches){
+ const a=touches[0],b=touches[1]||a,r=canvas.getBoundingClientRect();
  return {x:(a.clientX+b.clientX)/2-r.left-w/2,y:(a.clientY+b.clientY)/2-r.top-h/2,d:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
 }
-canvas.addEventListener('touchstart',e=>{
- if(e.touches.length!==2)return;
- e.preventDefault();const p=touchPair(e),scale=256*2**z;
- gesture={x:cx+p.x/scale,y:cy+p.y/scale,d:p.d,z};
-},{passive:false});
+function rebase(e){
+ gesture=null;
+ if(!e.touches.length||e.touches.length>2)return;
+ const p=touchPosition(e.touches),scale=256*2**z;
+ gesture={x:cx+p.x/scale,y:cy+p.y/scale,d:p.d,z,count:e.touches.length};
+}
+for(const event of ['touchstart','touchend','touchcancel'])canvas.addEventListener(event,e=>{if(e.cancelable)e.preventDefault();rebase(e)},{passive:false});
 canvas.addEventListener('touchmove',e=>{
- if(e.touches.length!==2||!gesture)return;
- e.preventDefault();const p=touchPair(e);
- z=Math.max(1,Math.min(19,gesture.z+Math.round(Math.log2(p.d/gesture.d))));
+ if(!gesture||gesture.count!==e.touches.length)return;
+ e.preventDefault();const p=touchPosition(e.touches);
+ if(gesture.count===2)z=Math.max(1,Math.min(19,gesture.z+Math.log2(p.d/gesture.d)));
  const scale=256*2**z;cx=gesture.x-p.x/scale;cy=gesture.y-p.y/scale;draw();
 },{passive:false});
-for(const event of ['touchend','touchcancel'])canvas.addEventListener(event,()=>{gesture=null});
 draw()}
 render();
 </script></html>
+
